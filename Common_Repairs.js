@@ -43,6 +43,7 @@ javascript:(function runCommonRepairs() {
   "MOTOR STALLED!",
   "MOTOR SERVICE DUE!",
   "Standby Light failure",
+  "OUT OF BOX FAILURE",
   "Giving error message : Cassette not attached properly. Reattach cassette."
 ];
 
