@@ -142,6 +142,7 @@
         <option value="return">Repairs declined & asked to be returned by</option>
         <option value="approve">Repairs approved by</option>
         <option value="storage">To be placed in storage until further notice by</option>
+        <option value="bulk_disposal">Asked to be placed in storage until the next bulk disposal by</option>
       </select>
       
       <div style="display:flex;gap:6px;margin-bottom:8px;">
@@ -375,6 +376,7 @@
     else if (action === "return") resultNote = `Repairs declined and asked to be returned by ${person}.`;
     else if (action === "approve") resultNote = `Repairs approved by ${person}.`;
     else if (action === "storage") resultNote = `To be placed in the storage until further notice by ${person}.`;
+    else if (action === "bulk_disposal") resultNote = `Asked to be placed in storage until the next bulk disposal by ${person}.`;
 
     applyTextToDOM(resultNote);
     modal.remove();
