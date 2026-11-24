@@ -23,6 +23,7 @@
     "TE: 8TR, 165TR, 134TR. (6000 OPENED)",
     "TE: 8TR, 165TR, 6J. (6000 BASELINE)",
     "TE: 8TR, 165TR, 134TR, 15TR. (6000 BT3 or BT2)",
+    "TE: 8TR, 165TR, 134TR, 6J, 15TR. (6000 EVERYTHING)",
     "TE: 45TR. (JOEY)",
     "Volume calibrated. (6000)",
     "Pressure strains calibrated. (6000)",
