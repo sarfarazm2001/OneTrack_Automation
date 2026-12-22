@@ -191,12 +191,19 @@ javascript:(function(){
     const devKeyUpper = String(deviceKey).toUpperCase();
     const isCurlin = devKeyUpper === 'CURLIN';
     const is8000 = devKeyUpper === '8000';
+    const isFreedom = devKeyUpper === 'FREEDOM';
+    const shouldPersist = isCurlin || is8000 || isFreedom;
+    const storageKey = isCurlin
+      ? 'curlin_last_selected_tes'
+      : is8000
+        ? '8000_last_selected_tes'
+        : isFreedom
+          ? 'freedom_last_selected_tes'
+          : null;
     
     let savedSelected = [];
-    if (isCurlin) {
-      try { savedSelected = JSON.parse(localStorage.getItem('curlin_last_selected_tes') || '[]'); } catch(e){}
-    } else if (is8000) {
-      try { savedSelected = JSON.parse(localStorage.getItem('8000_last_selected_tes') || '[]'); } catch(e){}
+    if (storageKey) {
+      try { savedSelected = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch(e){}
     }
 
     options.forEach(opt=>{
@@ -211,7 +218,7 @@ javascript:(function(){
       chk.className='te_chk_hidden';
       chk.style.display='none';
 
-      let isPreSelected = (isCurlin || is8000) && savedSelected.includes(opt);
+      let isPreSelected = shouldPersist && savedSelected.includes(opt);
       chk.checked = isPreSelected;
 
       let customBox=document.createElement('span');
@@ -260,16 +267,16 @@ javascript:(function(){
     submitBtn.style.cssText='flex:1;padding:9px;background:#238636;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;';
     submitBtn.onclick=()=>{
       let selected=Array.from(container.querySelectorAll('.te_chk_hidden:checked')).map(c=>c.value);
+      if (storageKey) {
+        localStorage.setItem(storageKey, JSON.stringify(selected));
+      }
       if(isCurlin){
-        localStorage.setItem('curlin_last_selected_tes', JSON.stringify(selected));
         const inp = document.getElementById('custom_te_input');
         let customVal=inp ? inp.value.trim() : '';
         if(customVal){
           localStorage.setItem('curlin_last_custom_te', customVal);
           selected.push(customVal);
         }
-      } else if(is8000){
-        localStorage.setItem('8000_last_selected_tes', JSON.stringify(selected));
       }
       document.body.removeChild(overlay);
       callback(selected);
