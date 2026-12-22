@@ -1,5 +1,6 @@
 (function runSolisCalc() {
   const initialParts = [
+  "Lithum Battery Coin 3V 65mAh Rechargeable Through Hole",
   "PART, LABEL, DEVICE, PUMP, CADD-SOLIS, MODEL 2120, VIP, ENGLISH, 21-2127-0105-01",
   "Hub Service Labor Rate (ONLY SELECT WHEN NOTHING ELSE IS REPLACED BY OEM)",
   "ADHESIVE, PSA, PIEZO RING, CADD-SOLIS 1/EA",
